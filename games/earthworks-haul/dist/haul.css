@@ -1,0 +1,43 @@
+:root{--panel:#1b2927;--line:#43524c;--amber:#edb75b;--fleet-mint:#a7d7bd}
+.topbar{height:66px;background:#152421;border-color:#345049;gap:12px;padding-inline:clamp(14px,2.6vw,42px)}
+.brand-mark{background:#e6bc72;color:#21322c}.brand-name h1{letter-spacing:.13em}.brand-name>span{font-size:7px;letter-spacing:.16em;color:#b0beac}.brand-divider{background:#40524b}.product-name{color:#bbc6b8}
+.fleet-switch{display:flex;padding:3px;align-items:center;border:1px solid #43554a;background:#101c1a;border-radius:7px;gap:2px}
+.fleet-switch button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:4px;height:35px;padding:0 15px;background:transparent;color:#c2ccc2;white-space:nowrap;font-size:14px;font-weight:620}
+.fleet-switch button[aria-pressed=true]{color:#1b3027;background:#e6b86a}.fleet-switch button[data-machine=truck][aria-pressed=true]{background:var(--fleet-mint)}
+.fleet-switch small{font:600 10px var(--mono);opacity:.78}.fleet-switch .ico{width:20px}
+.view-switch{padding:2px;border-radius:6px;background:#14201d}.view-switch button{height:30px;padding:0 10px;gap:5px;font-size:12px}.view-switch button[aria-pressed=true]{background:#384b42;color:#f5f4e7}
+.help-button,.icon-button{border-color:#40524b}.help-button{padding-inline:9px}.top-actions{gap:6px}
+.console{background:#1b2825;border-color:#4b5649}.module-heading h2,.telemetry{color:#edf1df}.module-heading .ico{color:#dfbd7b}
+.control-key{background:#28352e;border-color:#455245}.control-key kbd{background:#1d2922;color:#d7dfcf}.control-key:hover{border-color:#a98a53}.stick-head{background:radial-gradient(circle at 40% 32%,#766945,#333a2a 66%)}
+.freight-ticket,.route-card{position:absolute;left:clamp(14px,2.6vw,42px);z-index:2;color:#f0f2e8;border:1px solid #7a897479;border-radius:7px;background:linear-gradient(110deg,#162824f2,#23352ee8);box-shadow:0 3px 16px #1115;backdrop-filter:blur(7px)}
+.freight-ticket{top:clamp(14px,2.9vh,30px);padding:12px 14px 13px;width:228px;pointer-events:none}
+.ticket-meta,.route-card header,.route-card footer{display:flex;align-items:center;justify-content:space-between}
+.ticket-meta{font-size:10px;letter-spacing:.12em;color:#d7dfd2}.ticket-meta span{display:flex;gap:7px;align-items:center}
+.ticket-meta i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#efbd65}.ticket-meta b{font:600 11px var(--mono);letter-spacing:.07em;color:#c4ceb9}
+#loading-lesson{pointer-events:auto;margin-top:8px;padding:3px 1px;background:transparent;color:#ffcf83;font-size:12px;font-weight:600;text-align:left}
+#loading-lesson:hover{text-decoration:underline}
+.freight-ticket h2{font-size:21px;line-height:1.25;margin:7px 0 4px;letter-spacing:.045em}.freight-ticket p{color:#d0d6c9;font-size:12px;line-height:1.55;margin:0}
+.haul-stages{display:flex;gap:4px;margin-top:11px}.haul-stages span{border-top:2px solid #526456;flex:1;padding-top:4px;font-size:10px;letter-spacing:.06em;color:#a2afa1}.haul-stages .current{color:#fad28a;border-color:#e1ac58}.haul-stages .done{color:#a0d2b4;border-color:#88b59b}
+.route-card{bottom:61px;right:clamp(14px,2.6vw,42px);left:auto;padding:10px 12px 11px;width:min(315px,90%);background:#1a2b26f5;z-index:4}
+.route-card header{font-size:14px}.route-card header button{background:transparent;color:#c7d4c6;font-size:21px;line-height:1;padding:3px 7px}.route-card canvas{display:block;width:100%;margin:5px 0;border-radius:3px;background:#263b32}
+.route-card footer{justify-content:flex-start;gap:14px;color:#d2dacd;font-size:10px}.route-card footer span{display:flex;gap:4px;align-items:center}.route-card footer i{width:8px;height:8px;display:inline-block;border-radius:2px}.key-machine{background:#f4bb67}.key-truck{background:#a6e1bb}.key-drop{border:1px dashed #f4d098}
+.truck-module{padding-right:clamp(16px,2.1vw,33px)}.truck-module+.truck-module{border-left:1px solid #435246;padding-left:clamp(16px,2.1vw,33px)}
+.truck-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px}.truck-controls .motion-flow{stroke:#a7d7bd}.truck-controls .control-key.is-active{background:#48624d;border-color:#a3cba3}
+.tip-controls button:last-child{grid-column:1/-1}.tip-controls .control-key:last-child kbd{font-size:9px;min-width:26px}
+.slew-readout,.camera-tip,.scene-button{background:#1c2c25ed}.scene-button[aria-expanded=true],.scene-button[aria-pressed=true]{border-color:#e1bb73;color:#f6ce8b}
+.vehicle-status{position:absolute;z-index:2;top:clamp(19px,3.8vh,40px);right:clamp(20px,3vw,48px);display:grid;justify-items:end;gap:6px;pointer-events:none}
+.vehicle-status .slew-readout{position:static}
+.parking-button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 8px;color:#e4e9dc;background:#1c2c25ef;border:1px solid #7484779e;border-radius:6px;box-shadow:0 2px 6px #18211945;font-size:11px;touch-action:manipulation;white-space:nowrap}
+.parking-button .ico{width:22px;height:22px;color:#bbc6b8}.parking-button b{font-weight:600}.parking-button kbd{font:600 10px var(--mono);border:1px solid #718273;border-radius:3px;padding:1px 3px;color:#becbbd}
+.parking-button[aria-pressed=true]{color:#ffe4a9;border-color:#d6a65e;background:#493923f2}.parking-button[aria-pressed=true] .ico,.parking-button[aria-pressed=true] kbd{color:#f7cb7e}.parking-button:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+@media(max-width:720px){.vehicle-status{top:12px;right:12px;gap:4px}.parking-button{min-height:44px;padding:3px 6px;gap:4px}.parking-button .ico{width:19px}}
+@media(pointer:coarse){.parking-button{min-height:44px}.parking-button kbd{display:none}}
+@media(max-height:540px) and (min-aspect-ratio:6/5){.vehicle-status{top:8px;right:14px}}
+body[data-vehicle=truck] .travel-wrap{display:none}body[data-vehicle=truck] .load-meter>span{background:#a6d4aa}
+@media(max-width:1060px){.fleet-switch button{padding:0 10px}.top-actions .help-button span{display:none}.top-actions .help-button{width:32px;padding:0}.topbar{height:57px}.view-switch button{padding-inline:7px}}
+@media(max-width:800px){.fleet-switch small,.view-switch .ico,.product-name,.brand-divider{display:none}.topbar{grid-template-columns:auto 1fr auto}.fleet-switch{justify-self:center}.top-actions .top-full{display:none}.truck-module:first-of-type{padding-left:0}.truck-module+.truck-module{padding-left:12px;padding-right:0}}
+@media(max-width:620px){.topbar{grid-template-columns:auto 1fr auto;gap:5px;padding-inline:9px}.fleet-switch button{font-size:12px;gap:3px;padding:0 6px;height:31px}.fleet-switch .ico{width:16px}.brand-mark{display:none}.brand-name h1{font-size:15px;letter-spacing:.08em}.brand-name>span{font-size:5px}.view-switch button{padding:0 4px;font-size:11px}.top-actions{gap:3px}.top-actions .help-button{width:21px}.view-switch{justify-self:end}
+.freight-ticket{left:10px;top:10px;width:min(182px,55%);padding:8px 10px}.freight-ticket h2{font-size:16px;margin:4px 0}.freight-ticket p{font-size:10px}.haul-stages{margin-top:6px}.haul-stages span{font-size:9px}.ticket-meta{font-size:9px}
+.truck-module{padding-right:7px}.truck-module+.truck-module{padding-left:7px}.truck-module .module-heading small{display:none}.scene-tools{gap:3px}.scene-tools #map-button span{display:inline;font-size:10px}.route-card{bottom:51px;right:10px}.camera-tip{font-size:9px}.camera-tip em{margin:0 2px}}
+@media(max-width:360px){.fleet-switch .ico{display:none}.view-switch button{padding-inline:3px}.camera-tip{display:none}}
+@media(max-height:540px) and (min-aspect-ratio:6/5){.topbar{height:42px}.fleet-switch button{height:27px}.freight-ticket{top:8px;padding:7px 10px;width:185px}.freight-ticket h2{font-size:16px;margin:3px 0}.freight-ticket p{font-size:10px}.haul-stages{display:none}.route-card{bottom:41px;max-width:245px}}

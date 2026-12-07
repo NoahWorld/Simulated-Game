@@ -1,0 +1,13 @@
+.cab-grips{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}.cab-grips[hidden],.grip-tag[hidden]{display:none}.grip-tag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:0;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;background:transparent;color:#f2c15c;pointer-events:auto;touch-action:none;cursor:grab}.grip-tag:active{cursor:grabbing}.grip-tag::before{content:"";width:22px;height:22px;border:1.5px solid #ffca63;border-radius:50%;box-shadow:0 0 0 4px #edab3c3d,0 1px 3px #0007}.grip-tag span{position:absolute;bottom:37px;left:50%;transform:translateX(-50%);padding:3px 7px;background:#202324d9;color:#fff3cc;border-radius:4px;font:600 11px/1.5 system-ui;white-space:nowrap}.grip-tag[data-active=true]::before{background:#edab3c88}
+.stage:has(#loader:not([hidden])){background:#777a66 url('./assets/site-preview.webp') center/cover no-repeat}
+.stage:has(#loader:not([hidden])) #viewport{opacity:0}
+.cab-pedals{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.pedal-area{position:absolute;display:flex;flex-direction:column;transform-origin:center;pointer-events:none;border-radius:7px}
+.pedal-half{position:relative;display:flex;flex:1;align-items:center;justify-content:center;min-height:0;width:100%;background:transparent;color:#ffcb6a;border:1px solid transparent;padding:0;pointer-events:auto;touch-action:none;cursor:pointer;line-height:1}
+.pedal-half[data-direction=forward]{border-radius:6px 6px 0 0;align-items:flex-start}
+.pedal-half[data-direction=reverse]{border-radius:0 0 6px 6px;align-items:flex-end}
+.pedal-half>span{padding:0 3px;background:#21251bdd;border:1px solid #c49b526b;border-radius:3px;font:600 12px/1 sans-serif;text-shadow:0 1px 2px #111;pointer-events:none}
+.pedal-area:hover .pedal-half,.pedal-area:focus-within .pedal-half{border-color:#ffce654b;background:#ffcb5c0c}
+.pedal-half:hover,.pedal-half:focus-visible,.pedal-area[data-input=forward] [data-direction=forward],.pedal-area[data-input=reverse] [data-direction=reverse]{border-color:#ffc75ce3;background:#ffc35b33}
+.pedal-hint{display:none;position:absolute;bottom:100%;margin-bottom:4px;left:50%;transform:translateX(-50%);background:#20251ddf;color:#fff3d1;border-radius:3px;padding:3px 5px;font:600 11px/1.25 system-ui;white-space:nowrap}
+.pedal-area:hover .pedal-hint,.pedal-area:focus-within .pedal-hint,.pedal-area[data-input=forward] .pedal-hint,.pedal-area[data-input=reverse] .pedal-hint{display:block}

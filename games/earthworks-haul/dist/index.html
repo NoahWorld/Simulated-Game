@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1d1c">
+  <title>岭口土场 · 双车运输模拟器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffbd48'/%3E%3Cpath d='M7 28h15l2-4h-5l6-13 6 9-3 3 1 3 6-4-8-15h-4l-8 16-6 1z' fill='%23202320'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./ui.css">
+  <link rel="stylesheet" href="./world.css">
+  <link rel="stylesheet" href="./haul.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body data-vehicle="excavator">
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-machine" viewBox="0 0 32 32"><path d="M3.7 21.8h13.5a2.6 2.6 0 0 1 0 5.2H3.7a2.6 2.6 0 1 1 0-5.2Z" fill="currentColor"/><path d="M3.4 20.3v-4.6h4.2l1.5-6.2h5.4l1.4 8.2h2v2.6z" fill="currentColor"/><path d="M10.3 11h2.6l.8 4.6H9.2z" fill="var(--amber)"/><path d="m15.6 14.6 5.9-10 3.3-.6 4.3 11.8-2.5.9-3.6-8.4-5.8 9.9z" fill="currentColor"/><path d="m29.4 15.2 1.2 4.1-2.5 2.7-5.4.2 1.7-2.8 2.2-1.3-.4-2z" fill="currentColor"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><path d="m12 3 6.2 3.5v7L12 17l-6.2-3.5v-7zM6 6.7l6 3.6 6-3.6M12 10.3V17"/><path d="M2.8 12.9c-1.3 1.5-1.5 2.9-.6 3.9 2 2.2 8.5 2.1 14.3-.4 2.1-.9 3.9-2 5.1-3.1m.1 3v-3.4h-3.4"/></symbol>
+      <symbol id="i-cab" viewBox="0 0 24 24"><path d="M4 20v-6l3.2-9h10.2l2.6 9v6H4ZM7.2 6.1l-2.7 7.8h15M13 5v9M7.5 17.1H10"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.8c3.2-.8 6.4-.4 9 1.3 2.8-1.7 6-2.1 9-1.3v14c-3-.8-6.1-.4-9 1.3-2.6-1.7-5.8-2.1-9-1.3zM12 6v14"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M4 15.5V20h4.5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10.5c0 5.4-7 10.1-7 10.1S5 15.9 5 10.5a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10.3" r="2.1"/></symbol>
+      <symbol id="i-track" viewBox="0 0 24 24"><rect x="2.2" y="7" width="19.6" height="10" rx="5"/><circle cx="7.4" cy="12" r="1.5"/><circle cx="16.6" cy="12" r="1.5"/><path d="M11.4 12h1.3"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.1"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3.4M22 12h-3.4M12 22v-3.4M2 12h3.4"/></symbol>
+      <symbol id="i-parking" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><path d="M4 4.7a10.8 10.8 0 0 0 0 14.6m16-14.6a10.8 10.8 0 0 1 0 14.6M10.4 15.9V8.1h2.1a2.2 2.2 0 0 1 0 4.4h-2.1"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 7.8v5h5M4.5 12a7.8 7.8 0 1 1 2.1 5.3"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.4a1.5 1.5 0 1 1 3 0v5.2-6.8a1.5 1.5 0 1 1 3 0v6.7-4.8a1.5 1.5 0 0 1 3 0v5.4-2.6a1.5 1.5 0 0 1 3 0v6.1c0 3.8-2.6 6.5-6.5 6.5h-1.1c-2.2 0-3.4-.8-4.9-2.6l-4-5.1a1.6 1.6 0 0 1 2.2-2.2L8 13.6"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.4" y="2.6" width="11.2" height="18.8" rx="5.6"/><path d="M12 6.2v4"/></symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 17.5h18M5 14.7l4.2-5.4 4.1 2.5 5.9-7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-10 10M9 5H5v14h14v-4"/></symbol>
+      <symbol id="i-stick" viewBox="0 0 24 24"><path d="M3.5 20h17l-1.7-4H5.2zM11.2 15.6l2.1-7.1"/><circle cx="14" cy="5.3" r="3"/></symbol>
+      <symbol id="i-angle" viewBox="0 0 24 24"><path d="M4 16.5h16M5.5 15.8l9.8-9.9M10.5 11a7.5 7.5 0 0 1 2.8 5.5"/></symbol>
+      <symbol id="m-stick-out" viewBox="0 0 24 24"><path d="m2 18.5 5.1-12 3-1.2 6.4 6.4-1.9 1.6-5.3-5-4.1 10.2ZM14.9 13.1l5 2.8 1.1-1.6-4.4-3.1"/><circle cx="9.3" cy="6.6" r="1.1"/><path class="motion-flow" d="M12.5 19h8.6m-3-3 3 3-3 3"/></symbol>
+      <symbol id="m-stick-in" viewBox="0 0 24 24"><path d="m2 18.5 5.1-12 3-1.2 5.6 5.9-1.9 1.6-4.5-4.5-4.1 10.2ZM14.8 10.8l-2 5.4 1.8.7 2.4-4.7"/><circle cx="9.3" cy="6.6" r="1.1"/><path class="motion-flow" d="M21.5 20H12m2.8-2.8L12 20l2.8 2.8"/></symbol>
+      <g id="m-platform"><rect x="8.3" y="13.1" width="7.4" height="5.9" rx="1.8"/><path d="M6.1 17.2H4.8a1.6 1.6 0 0 0 0 3.2h14.4a1.6 1.6 0 0 0 0-3.2h-1.3M11.2 13.1l1-7.2h1.6l.1 7.2"/></g>
+      <symbol id="m-swing-left" viewBox="0 0 24 24"><use href="#m-platform"/><path class="motion-flow" d="M19.8 10.2c-1.1-3.8-11-5.2-16.1.3m.2-4.1-.4 4.4 4.4.2"/></symbol>
+      <symbol id="m-swing-right" viewBox="0 0 24 24"><use href="#m-platform"/><path class="motion-flow" d="M4.2 10.2c1.1-3.8 11-5.2 16.1.3m-.2-4.1.4 4.4-4.4.2"/></symbol>
+      <symbol id="m-boom-up" viewBox="0 0 24 24"><path d="M2.4 20.1h9.8M4.7 17.6l4.5-8.9 5.5-5.1 2.6 1.7-2.7 3.6-3.8 2.4-3.3 7.5"/><circle cx="6.1" cy="18.6" r="1.7"/><path class="motion-flow" d="M19.3 19.4v-8.5m-3.2 3.2 3.2-3.2 3.1 3.2"/></symbol>
+      <symbol id="m-boom-down" viewBox="0 0 24 24"><path d="M2.4 20.1h9.8M4.8 17.4l4.6-6.8 7.2-1.8 2.2 2.1-1.3 1.4-6.4 1.1-3.9 5.3"/><circle cx="6.1" cy="18.6" r="1.7"/><path class="motion-flow" d="M19.4 14.2v6.7m-3-3 3 3 3-3"/></symbol>
+      <symbol id="m-bucket-curl" viewBox="0 0 24 24"><path d="m14.2 4.1 2.5 6.1 2.3 2.2 1 3.8-3.1 3.8-4.4 1.2-5.3-1.5 4.6-2.1 1.6-4.9 1.9-2.3"/><circle cx="16.4" cy="10.7" r="1.3"/><path class="motion-flow" d="M3.5 15c-1-4.8 2.7-8 7.2-7.7m-2-2.4 2.4 2.5-2.7 2.3"/></symbol>
+      <symbol id="m-bucket-open" viewBox="0 0 24 24"><path d="m7.8 3.2 3.9 6.5.6 4.5 3.3 3.3 4.8 1.1-2.6 2.4-4.4-.6-4.2-2.9-1.9-4.6.9-3.5"/><circle cx="10.3" cy="10.4" r="1.3"/><path class="motion-flow" d="M15.5 6.5c4.3 1.2 6.3 4 5.5 8.1m-2.4-2.7 2.4 2.7 2.2-2.8"/></symbol>
+      <g id="m-drive"><rect x="3.4" y="6" width="4.5" height="13" rx="1.5"/><rect x="16.1" y="6" width="4.5" height="13" rx="1.5"/><path d="M3.8 10h3.8m-3.8 5h3.8m8.8-5h3.8m-3.8 5h3.8"/></g>
+      <symbol id="m-travel-forward" viewBox="0 0 24 24"><use href="#m-drive"/><path class="motion-flow" d="M12 18.1V4.5m-3.3 3.4L12 4.5l3.3 3.4"/></symbol>
+      <symbol id="m-travel-reverse" viewBox="0 0 24 24"><use href="#m-drive"/><path class="motion-flow" d="M12 5.5v14m-3.3-3.4 3.3 3.4 3.3-3.4"/></symbol>
+      <g id="m-steering"><rect x="8" y="12.2" width="3.8" height="9.1" rx="1.1"/><rect x="15.4" y="12.2" width="3.8" height="9.1" rx="1.1"/><path d="M11.9 16h3.3"/></g>
+      <symbol id="m-steer-left" viewBox="0 0 24 24"><use href="#m-steering"/><path class="motion-flow" d="M14 13C13.6 7.3 9.4 5.6 3.4 6m3.1-3L3.3 6.1l3.4 2.7"/></symbol>
+      <symbol id="m-steer-right" viewBox="0 0 24 24"><g transform="translate(24) scale(-1 1)"><use href="#m-steering"/><path class="motion-flow" d="M14 13C13.6 7.3 9.4 5.6 3.4 6m3.1-3L3.3 6.1l3.4 2.7"/></g></symbol>
+      <symbol id="i-hauler" viewBox="0 0 24 24"><path d="m2.2 6.7 12.9 1.1-1.8 6.1H6zm12.1 7.1V6.7h4.1l3.3 4.4v5.2h-1.5m-12.5 0h8.1M3 14.1h3.2m10.4-5.6v3h4.4"/><circle cx="6" cy="17" r="2"/><circle cx="11" cy="17" r="2"/><circle cx="18.3" cy="17" r="2"/></symbol>
+      <symbol id="i-shovel" viewBox="0 0 24 24"><rect x="2" y="16" width="12" height="4" rx="2"/><path d="M4 16v-5l2-3h3l1 6h3l4-10 2 1 2 9-1 2h-3l2-3-1-5-4 8"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 5.5 6-2 7 3 6-2v14l-6 2-7-3-6 2zm6-2v14m7-11v14"/></symbol>
+      <symbol id="m-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 4.3a11 11 0 0 0 0 15.4m16-15.4a11 11 0 0 1 0 15.4M12 8v5m0 2v1"/></symbol>
+      <symbol id="m-bed-up" viewBox="0 0 24 24"><path d="m3 12 12-8 2 4-11 7zM3 17h14l1-4h3v5m-13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0zm13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/><path class="motion-flow" d="M20 10V3m-2 2 2-2 2 2"/></symbol>
+      <symbol id="m-bed-down" viewBox="0 0 24 24"><path d="m3 12 12-8 2 4-11 7zM3 17h14l1-4h3v5m-13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0zm13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/><path class="motion-flow" d="M20 2v8m-2-2 2 2 2-2"/></symbol>
+    </defs>
+  </svg>
+  <main class="sim-app">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark"><svg class="logo" aria-hidden="true"><use href="#i-machine"/></svg></span>
+        <div class="brand-name"><h1>岭口土场</h1><span lang="en">LINGKOU EARTHWORKS</span></div>
+        <span class="brand-divider"></span><span class="product-name">土方联运</span>
+      </div>
+      <nav class="fleet-switch" aria-label="选择操作车辆">
+        <button type="button" data-machine="excavator" aria-pressed="true" title="操作 EX220 挖掘机（V 切换车辆）"><svg class="ico"><use href="#i-shovel"/></svg><span>挖掘机</span><small>EX220</small></button>
+        <button type="button" data-machine="truck" aria-pressed="false" title="驾驶六轮自卸车（V 切换车辆）"><svg class="ico"><use href="#i-hauler"/></svg><span>自卸车</span><small>6×4</small></button>
+      </nav>
+      <div class="top-actions">
+      <nav class="view-switch" aria-label="切换观察视角">
+        <button type="button" data-view="exterior" aria-pressed="true" title="第三人称外部视角（1）"><svg class="ico"><use href="#i-orbit"/></svg><span>外部视角</span></button>
+        <button type="button" data-view="cab" aria-pressed="false" title="第一人称驾驶室（2）"><svg class="ico"><use href="#i-cab"/></svg><span>驾驶室</span></button>
+      </nav>
+        <button type="button" class="help-button" id="guide-open" title="查看操作与原理"><svg class="ico"><use href="#i-book"/></svg><span>操作指南</span></button>
+        <button type="button" class="icon-button top-full" id="full-toggle" aria-label="进入全屏" title="全屏"><svg class="ico"><use href="#i-full"/></svg></button>
+      </div>
+    </header>
+    <section class="stage" id="stage" aria-label="施工现场三维视图">
+      <canvas id="viewport" tabindex="0" aria-label="可驾驶挖掘机和自卸车的岭口土场"></canvas>
+      <aside class="freight-ticket" aria-label="装运工单">
+        <div class="ticket-meta"><span><i></i>装运工单</span><b id="trip-number">01</b></div>
+        <h2 id="haul-stage">装载自卸车</h2>
+        <p id="haul-hint">从面前取土，向左回转，在车厢上方开斗。</p>
+        <div id="haul-stages" class="haul-stages"><span class="current">装载</span><span>运输</span><span>卸料</span></div>
+        <button type="button" id="loading-lesson" hidden><span aria-hidden="true">▷</span> 示范装一斗</button>
+      </aside>
+      <div class="route-card" id="route-card" hidden><header><strong>场内运输图</strong><button id="map-close" type="button" aria-label="收起运输图">×</button></header><canvas id="route-map" width="560" height="238" aria-label="显示两台车当前位置、运输道路和卸土区"></canvas><footer><span><i class="key-machine"></i>挖掘机</span><span><i class="key-truck"></i>自卸车</span><span><i class="key-drop"></i>卸土区</span></footer></div>
+      <span id="action-label" hidden></span>
+      <div class="vehicle-status"><div class="slew-readout">
+        <svg class="dial" viewBox="0 0 58 58" aria-hidden="true">
+          <circle cx="29" cy="29" r="24" class="dial-outline"/><circle cx="29" cy="29" r="20" class="dial-ticks"/><path class="dial-cross" d="M29 6v5M52 29h-5M29 52v-5M6 29h5"/>
+          <g id="dial-needle"><path d="m29 13 5.1 19.2L29 29.8l-5.1 2.4z" fill="var(--amber)"/><path d="m29 44 4-13-4-1.3-4 1.3z" fill="#747771"/></g>
+          <circle cx="29" cy="29" r="2.1" fill="#151815"/>
+        </svg>
+        <div><span id="direction-label">上车回转</span><b id="slew-val">000°</b></div>
+      </div>
+      <button type="button" class="parking-button" id="parking-toggle" aria-keyshortcuts="P" aria-label="挖掘机手刹" aria-pressed="false" disabled><svg class="ico" aria-hidden="true"><use href="#i-parking"/></svg><span>手刹 <b id="parking-state">—</b></span><kbd aria-hidden="true">P</kbd></button></div>
+      <div class="camera-tip" id="camera-tip"><svg class="ico"><use id="camera-tip-icon" href="#i-mouse"/></svg><span id="camera-copy">拖动环视<em>·</em>滚轮缩放</span></div>
+      <div class="scene-tools" aria-label="场景工具">
+        <button type="button" class="scene-button rear-button" id="rear-button" aria-label="车尾后视（C）" hidden aria-pressed="false"><svg class="ico"><use href="#i-cab"/></svg><span>后视 C</span></button>
+        <button type="button" class="scene-button" id="map-button" aria-controls="route-card" aria-expanded="false" aria-label="运输图（M）"><svg class="ico"><use href="#i-map"/></svg><span>运输图</span></button>
+        <div class="travel-wrap">
+          <div id="travel-panel" class="travel-panel" hidden>
+            <h3>履带行走</h3>
+            <div class="travel-grid" id="travel-controls"></div>
+          </div>
+          <button class="scene-button" id="travel-toggle" type="button" aria-expanded="false" aria-controls="travel-panel" aria-label="履带行走与转向，WASD" title="行走与转向（WASD）"><svg class="ico"><use href="#i-track"/></svg><span>行走 <kbd>WASD</kbd></span></button>
+        </div>
+        <button class="scene-button" id="fit-view" type="button" aria-label="视角归位" title="视角归位"><svg class="ico"><use href="#i-fit"/></svg></button>
+        <button class="scene-button" id="reset-open" type="button" aria-label="重置作业" title="重置作业"><svg class="ico"><use href="#i-reset"/></svg></button>
+      </div>
+      <div class="loader" id="loader" role="status">
+        <div class="loader-card"><span class="loader-machine"><svg class="logo"><use href="#i-machine"/></svg></span><div class="loader-content"><strong id="load-title">正在载入岭口土场</strong><div class="load-track"><span id="load-fill"></span></div></div><span id="load-num">0%</span><button id="load-retry" type="button" hidden>重新载入</button></div>
+      </div>
+    </section>
+    <section class="console" aria-label="车辆操作台">
+      <div class="stick-module" id="left-module"></div>
+      <div class="stick-module" id="right-module"></div>
+      <section class="truck-module" id="road-module" hidden><div class="module-heading"><svg class="ico"><use href="#i-hauler"/></svg><h2>行驶控制</h2><small>六轮底盘</small></div><div class="truck-controls" id="truck-road"></div></section>
+      <section class="truck-module" id="tip-module" hidden><div class="module-heading"><svg class="ico"><use href="#i-angle"/></svg><h2>车厢与制动</h2><small id="bed-angle">0°</small></div><div class="truck-controls tip-controls" id="truck-tip"></div></section>
+      <section class="telemetry" aria-label="作业数据">
+        <div class="module-heading"><svg class="ico"><use href="#i-stats"/></svg><h2>运单计量</h2></div>
+        <div class="readings">
+          <div class="volume-reading"><span class="stat-label">卸土区签收</span><div><strong id="volume-val">0.00</strong><span class="unit">m³</span></div></div>
+          <div class="load-reading"><div><span class="stat-label">车厢实载</span><b id="load-val">0.00 m³</b></div><div class="load-meter" aria-hidden="true"><span id="meter-fill"></span></div></div>
+          <div class="engine-reading"><span class="stat-label">发动机</span><span><b id="rpm-val">—</b> <small>rpm</small></span><span class="engine-load"><span id="aux-label">铲斗</span> <b id="engine-load-val">—</b></span></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog class="manual" id="guide" aria-labelledby="guide-title">
+    <div class="dialog-header"><div><span class="dialog-kicker">EX220</span><h2 id="guide-title">操作与原理</h2></div><button type="button" class="icon-button" data-dialog-close aria-label="关闭操作指南"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="manual-body"><h3>完成一趟土方运输</h3><p class="guide-note">挖掘机从面前取土，抬到车厢上沿之上，再向左回转。让斗齿悬在敞口车厢内侧，慢慢开斗。车厢实载会随落入的土增加。</p><p class="guide-note">按 <kbd>V</kbd> 换车。自卸车用 <kbd>W</kbd> 前进、<kbd>S</kbd> 倒车、<kbd>A</kbd> / <kbd>D</kbd> 转向、<kbd>空格</kbd> 刹车。沿运土路开到卸土场，将车尾停入标线。按住 <kbd>R</kbd> 举升，卸完按 <kbd>F</kbd> 落厢。</p><p class="guide-note"><kbd>M</kbd> 查看运输图，<kbd>1</kbd> 外部视角，<kbd>2</kbd> 驾驶室。在自卸车上按 <kbd>C</kbd> 可查看车尾。屏幕上的动作键也支持按住操作。</p>
+      <p class="guide-note">按一下 <kbd>P</kbd> 或点视图右上角的手刹按钮，可拉起或松开当前车辆的手刹。两台车各自保持驻车状态。自卸车的 <kbd>空格</kbd> 是脚刹，按住制动，松开即释放。</p>
+      <p class="guide-note">在自卸车驾驶室，拖动方向盘可以转向。向下看，按住油门踏板可以起步，按住制动踏板可以停车。</p>
+      <h3>自卸车如何卸土</h3>
+      <p class="guide-note">H26 由前桥转向、后两桥驱动。车厢举升后，上铰式尾门解锁，随重力、加减速和颠簸摆动。土沿厢底滑到车尾，从门缝落到地面。落厢时尾门回锁。车厢里的土也参与车重、悬架和制动计算。</p>
+      <div class="references sky-credit"><span>结构参考</span><a href="https://www.meiller.com/en/products/rear-tippers/" target="_blank" rel="noreferrer">MEILLER 后卸车厢和尾门</a><a href="https://www.volvotrucks.com/content/dam/volvo-trucks/markets/master/home/trucks/brochure-gallery/Volvo-trucks-volvo-fmx-product-guide-brochure.pdf#page=13" target="_blank" rel="noreferrer">Volvo FMX 双驱动桥</a></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 580 226" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">挖掘机工作装置侧面示意</title><desc id="diagram-desc">动臂从车体抬起，斗杆绕动臂前端销轴旋转，铲斗安装在斗杆末端。液压缸伸缩推动各关节。</desc>
+          <defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0v21" fill="none" stroke="#343831" stroke-width=".7"/></pattern></defs>
+          <rect width="580" height="226" fill="url(#grid)"/>
+          <g fill="none" stroke="#6c7368" stroke-width="2" stroke-linejoin="round">
+            <path d="M40 191h501" stroke="#50574b"/><rect x="83" y="157" width="124" height="28" rx="14" fill="#252924"/><path d="M104 162h83a9 9 0 0 1 0 18h-83a9 9 0 0 1 0-18Z"/><path d="m88 152 2-25 48-4 8-35h31l13 37 12 4v24z" fill="#32372f"/>
+            <path d="m150 93-7 29h35l-7-29zm8 1v27"/><path d="M95 131h31m-31 6h31m-30 6h30"/><path d="M131 154h36v4h-36"/>
+            <g fill="#464d42"><circle cx="103" cy="171" r="5"/><circle cx="123" cy="171" r="5"/><circle cx="144" cy="171" r="5"/><circle cx="166" cy="171" r="5"/><circle cx="185" cy="171" r="5"/></g>
+          </g>
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M179 137 238 67l17-11 73-22 8 9-71 31-14 8-57 63z" fill="#99702d" stroke="#f3b74d" stroke-width="2.3"/>
+            <path d="m328 35 8-3 27 33 26 70-9 7-33-68z" fill="#8e6b31" stroke="#f3b74d" stroke-width="2.3"/>
+            <path d="m377 137 10-7 20 9 12 25-10 13-33 7-20-3 18-8 8-12z" fill="#596050" stroke="#b7c0aa" stroke-width="2.3"/>
+            <g fill="none"><path d="m187 126 42-36m5-4 17-16m7-9 52-20m5-2 13-6m20 37 15 40m3 6 9 22" stroke="#b5c3ae" stroke-width="3.2"/>
+            <path d="m188 126 39-34m32-31 44-16m46 28 11 31" stroke="#e3a747" stroke-width="6.8"/>
+            <path d="m375 136 16-4 14 12-15 5z" stroke="#c5cabd" stroke-width="2.5"/></g>
+          </g>
+          <g fill="#22261f" stroke="#edb44f" stroke-width="2.8"><circle cx="186" cy="138" r="5.5"/><circle cx="332" cy="38" r="5.5"/><circle cx="383" cy="137" r="5"/><circle cx="405" cy="144" r="3.3"/></g>
+          <g fill="none" stroke="#969e8e" stroke-width="1.3"><path d="m255 65-31-39h-37"/><path d="m365 87 31-38h31"/><path d="m410 159 29-28h33"/><path d="m213 104-46-39h-38"/></g>
+          <g fill="#e2e5dc" font-family="sans-serif" font-size="13"><text x="154" y="30">动臂</text><text x="432" y="53">斗杆</text><text x="477" y="135">铲斗</text><text x="78" y="69">液压缸</text></g>
+        </svg>
+        <figcaption>工作装置侧视图<span>关节与液压缸示意</span></figcaption>
+      </figure>
+      <p class="mechanism-copy">液压泵向油缸供油，活塞杆伸缩，推动动臂、斗杆和铲斗围绕各自的销轴转动。回转马达带动上部车体左右旋转。</p>
+      <h3>工作装置快捷键</h3>
+      <div class="manual-grid">
+        <div><b>左操作杆</b><p><kbd>I</kbd> <kbd>K</kbd> 斗杆伸出、收回<br><kbd>J</kbd> <kbd>L</kbd> 上车左转、右转</p></div>
+        <div><b>右操作杆</b><p><kbd>↑</kbd> 抬动臂　<kbd>↓</kbd> 降动臂<br><kbd>←</kbd> 收铲斗　<kbd>→</kbd> 开铲斗</p></div>
+      </div>
+      <p class="guide-note">按住屏幕按钮即可操作，松开即停。圆形操纵杆和驾驶室内的实体拨杆采用 ISO 布局，右杆向前推会降臂，向后拉会抬臂。拖动空处可环视，外部视角还可通过双指捏合或滚轮缩放。</p>
+      <h3>试着完成一斗土</h3>
+      <p class="cycle">打开铲斗 <i>›</i> 降臂贴地 <i>›</i> 收斗挖土 <i>›</i> 抬臂回转 <i>›</i> 开斗卸土</p>
+      <h3>履带行走</h3>
+      <p class="guide-note">键盘 <kbd>W</kbd> / <kbd>S</kbd> 前进、后退，<kbd>A</kbd> / <kbd>D</kbd> 左转、右转。同时按下前进和转向可以绕弯。触屏也可点开视图右下方的履带按钮操作。</p>
+      <p class="guide-note">驾驶室脚下的两块踏板分别控制左、右履带。按住踏板前端向前，按住后端倒车，也可前后拖动调节行走速度。两块同向踩踏可以直行，反向踩踏可以原地转向。</p>
+      <div class="references"><span>原理资料</span><a href="https://www.hrparts.com/blog/post/how-does-excavator-arm-work-diagram" target="_blank" rel="noreferrer">工作装置图解 <svg class="ico"><use href="#i-external"/></svg></a><a href="https://doi.org/10.1299/transjsme.17-00468" target="_blank" rel="noreferrer">液压系统研究 <svg class="ico"><use href="#i-external"/></svg></a></div>
+      <div class="references sky-credit"><span>动力参数</span><a href="https://www.cat.com/en_US/products/new/equipment/excavators/medium-excavators/126532.html" target="_blank" rel="noreferrer">Cat 同级设备参数参考 <svg class="ico"><use href="#i-external"/></svg></a><span>EX220 为虚构机型</span></div>
+      <div class="references sky-credit"><span>铲斗四连杆</span><a href="https://publications.rwth-aachen.de/record/862531/files/862531.pdf#page=92" target="_blank" rel="noreferrer">亚琛工业大学 · 摇臂与推杆的装配图 <svg class="ico"><use href="#i-external"/></svg></a></div>
+      <div class="references sky-credit"><span>土体模型</span><a href="https://www.ri.cmu.edu/pub_files/pub1/luengo_o_1998_1/luengo_o_1998_1.pdf" target="_blank" rel="noreferrer">卡内基梅隆大学 · 土与铲斗的相互作用 <svg class="ico"><use href="#i-external"/></svg></a></div>
+      <div class="references sky-credit"><span>环境素材</span><a href="https://polyhaven.com/a/construction_yard" target="_blank" rel="noreferrer">Poly Haven · Construction Yard 光环境 <svg class="ico"><use href="#i-external"/></svg></a><a href="https://polyhaven.com/a/brown_mud_dry" target="_blank" rel="noreferrer">Poly Haven · 地表扫描 <svg class="ico"><use href="#i-external"/></svg></a></div>
+    </div>
+  </dialog>
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-header"><h2 id="reset-title">重置作业？</h2><button class="icon-button" type="button" data-dialog-close aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <p>两台车和整个工地将恢复初始状态。铲斗、车厢和卸土区的记录都会清零。</p>
+    <div class="reset-actions"><button type="button" data-dialog-close>取消</button><button type="button" id="reset-confirm" class="primary">重置作业</button></div>
+  </dialog>
+  <script src="./ui.js"></script>
+  <script type="module" src="./world.js"></script>
+</body>
+</html>
