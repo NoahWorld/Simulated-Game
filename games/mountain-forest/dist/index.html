@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#162820"><meta name="description" content="进入北岭林场，驾驶采伐机与集材机，完成一车原木的采伐与集运。">
+<title>北岭林场 · 林业机械模拟</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-mountain" viewBox="0 0 54 44"><path d="M2 39 22 4l12 21 5-10 13 24Z"/><path d="m12 39 11-19 12 19m-7 0 11-17 9 17"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2-5 7h3l-5 7h5l-2 3h8l-2-3h5l-5-7h3l-5-7Z"/><path d="M12 19v3"/></symbol>
+<symbol id="i-seat" viewBox="0 0 24 24"><path d="M5 4h3l3 10h8a2 2 0 0 1 0 4H9L5 7Z"/><path d="M7 21h13m-6-3v3"/></symbol>
+<symbol id="i-view" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm12-1.5a6 6 0 0 1 0 9m3-12a10 10 0 0 1 0 15"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 5 6m0-6-5 6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4h5c1.7 0 3 .6 4 2 1-1.4 2.3-2 4-2h5v15h-5c-1.7 0-3 .5-4 1.5-1-1-2.3-1.5-4-1.5H3Zm9 2v14"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V4c5-4 10 4 16 0v10c-6 4-11-4-16 0"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><path d="M4 5a11 11 0 0 0 0 14M20 5a11 11 0 0 1 0 14M10 16V8h3a2.3 2.3 0 1 1 0 4.6h-3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><path d="M4 20h4l2-4-1-2 5-8 4 2 1 6m-5-8-3-2-6 10v6m13-6-3 2 1 4 3 1m0-7 3 2-1 4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7h10c2 0 3 .8 3.6 3l1 5.8c.5 3.7-1.3 4.3-3.4 2.2L16 16H8l-2.2 2c-2.1 2.1-3.9 1.5-3.4-2.2l1-5.8C4 7.8 5 7 7 7Z"/><path d="M7.7 10v4m-2-2h4m5 0h.1m2-2h.1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><ellipse cx="7.5" cy="16" rx="4" ry="5.4" transform="rotate(-30 7.5 16)"/><path d="m5 11 9.5-7c1.7-1.1 4.5.2 5.9 2.7 1.5 2.7 1.1 5.6-.6 6.6l-9.4 7.2M10.5 11.5l7-4.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="m3.5 9 6.5 2m10.5-2L14 11m-2 3.5V21"/></symbol>
+</defs></svg>
+<header class="topbar">
+ <div class="identity"><svg class="brandmark"><use href="#i-mountain"/></svg><div><h1>北岭林场</h1><span>NORTH RIDGE FORESTRY</span></div></div>
+ <div class="top-location"><i></i>林业机械模拟</div>
+ <nav aria-label="视图与设置">
+  <div class="view-switch" role="group" aria-label="摄影视角" aria-keyshortcuts="V">
+   <button type="button" id="cabViewBtn" aria-pressed="true" title="第一人称 · 驾驶室"><svg aria-hidden="true"><use href="#i-seat"/></svg>第一人称</button>
+   <button type="button" id="exteriorViewBtn" aria-pressed="false" title="第三人称 · 车外环视"><svg aria-hidden="true"><use href="#i-view"/></svg>第三人称</button>
+   <kbd aria-hidden="true">V</kbd>
+  </div>
+  <span class="divider"></span>
+  <button id="soundBtn" class="iconbtn" aria-label="开启声音" title="开启声音"><svg><use id="soundIcon" href="#i-mute"/></svg></button>
+  <button id="guideBtn" class="iconbtn" aria-label="查看操作手册" title="操作手册 (?)"><svg><use href="#i-book"/></svg></button>
+  <button id="fullBtn" class="iconbtn" aria-label="全屏" title="全屏"><svg><use href="#i-expand"/></svg></button>
+ </nav>
+</header>
+<main id="viewport" aria-label="可互动的三维山地林场">
+ <canvas id="world" aria-label="林场作业视景，拖动环视，滚轮调节视距"></canvas>
+ <section class="order" id="order"><button class="order-head" id="orderToggle" aria-expanded="true" aria-controls="orderBody"><span><svg><use href="#i-flag"/></svg>作业单 <em>/</em> <b>01</b></span><svg class="chev"><use href="#i-chevron"/></svg></button>
+ <div id="orderBody"><h2>第一车原木</h2><div class="order-progress"><span>已交付</span><strong id="orderCount">0 <small>/ 6 根</small></strong></div><div class="progress-track" id="segments" aria-hidden="true"></div>
+ <div class="objective"><i></i><div><b id="stageLabel">采伐</b><p id="hint">靠近带标记的作业树。</p></div></div></div></section>
+ <div id="compass" aria-label="车辆朝向"><span id="compassMarks"></span><strong id="compassText">N</strong><span id="compassMarks2"></span></div>
+ <div id="marker" hidden><i></i><span id="markerName"></span></div>
+ <aside class="map-card" id="mapCard"><button id="mapToggle" aria-expanded="true" aria-controls="mapBody"><span><svg><use href="#i-map"/></svg>林班图</span><svg class="chev"><use href="#i-chevron"/></svg></button><div id="mapBody"><canvas width="420" height="220" id="chart" aria-label="车辆、作业树和楞场位置图"></canvas><div class="map-legend"><span><i class="triangle"></i>本机</span><span><i class="targetDot"></i>作业点</span><span><i class="depIcon"></i>楞场</span></div></div></aside>
+ <div id="pad" hidden><div class="padgroup"><b>行驶</b><div class="padgrid"><button data-hold="KeyW" aria-label="前进">前进</button><button data-hold="KeyA" aria-label="左转">左转</button><button data-hold="KeyS" aria-label="后退">后退</button><button data-hold="KeyD" aria-label="右转">右转</button></div></div>
+ <div class="padgroup"><b>吊臂</b><div class="boomgrid"><button data-hold="KeyJ">左回转</button><button data-hold="KeyL">右回转</button><button data-hold="KeyI">伸臂</button><button data-hold="KeyK">收臂</button><button data-hold="KeyR">抬臂</button><button data-hold="KeyF">降臂</button></div></div></div>
+ <div id="toast" role="status"></div>
+ <div id="loader"><div class="loadbox"><svg><use href="#i-mountain"/></svg><h2>北岭林场</h2><p id="loadText">正在装载林地与机械…</p><div id="loadLine"><i></i></div><button id="retry" hidden>重新载入</button></div></div>
+</main>
+<footer class="deck">
+ <div class="instrument"><span class="device-icon"><svg><use href="#i-wheel"/></svg></span><div><span class="eyebrow">当前机械</span><strong id="machineName">采伐机</strong></div></div>
+ <div class="dial"><span class="eyebrow">车速</span><div><strong id="speed">0.0</strong><small>km/h</small></div></div>
+ <div class="dial extra"><span class="eyebrow" id="extraLabel">发动机</span><div><strong id="rpm">800</strong><small id="extraUnit">rpm</small></div></div>
+ <div class="deck-actions"><button class="tool" id="swapBtn" title="换乘另一台机械 (Tab)"><svg><use href="#i-swap"/></svg><span>换乘</span><kbd>Tab</kbd></button>
+ <button class="tool" id="brakeBtn" aria-pressed="true"><svg><use href="#i-brake"/></svg><span id="brakeLabel">手刹已拉</span><kbd>P</kbd></button>
+ <button class="tool padbutton" id="padBtn" title="显示屏幕操纵按钮" aria-label="屏幕操纵" aria-pressed="false"><svg><use href="#i-pad"/></svg><span>操纵</span></button></div>
+ <button class="work" id="workBtn"><span class="work-progress" id="workProgress"></span><svg><use href="#i-work"/></svg><span id="workText">抱树采伐</span><kbd>E</kbd></button>
+</footer>
+<dialog id="manual"><div class="manual-head"><div><span class="eyebrow">北岭林场</span><h2>操作手册</h2></div><button class="iconbtn" id="closeGuide" aria-label="关闭操作手册"><svg><use href="#i-x"/></svg></button></div>
+<div class="manual-content"><section id="receipt" hidden><svg><use href="#i-check"/></svg><div><h3>本班交付完成</h3><p id="receiptDetail"></p></div></section><p class="lead">用采伐机放倒作业树、去枝截段，再换乘集材机，把原木运到林道尽头的楞场。</p>
+<div class="bindings"><div><span>前进 / 后退</span><span><kbd>W</kbd><kbd>S</kbd></span></div><div><span>左转 / 右转</span><span><kbd>A</kbd><kbd>D</kbd></span></div><div><span>手刹</span><kbd>P</kbd></div><div><span>换乘机械</span><kbd>Tab</kbd></div><div><span>吊臂左转 / 右转</span><span><kbd>J</kbd><kbd>L</kbd></span></div><div><span>伸臂 / 收臂</span><span><kbd>I</kbd><kbd>K</kbd></span></div><div><span>抬臂 / 降臂</span><span><kbd>R</kbd><kbd>F</kbd></span></div><div><span>执行当前作业</span><kbd>E</kbd></div><div><span>切换第一 / 第三人称</span><kbd>V</kbd></div><div><span>视线回正</span><kbd>C</kbd></div><div><span>环视 / 缩放</span><span>拖动 / 滚轮</span></div></div>
+<p class="manual-tip">第三人称下，拖动画面可绕车环视，滚轮或双指捏合可调远近。点底栏「操纵」可展开或收起行驶与吊臂按钮。第一人称下还可直接拖动驾驶室内的操作杆，或踩住踏板。</p></div>
+<div class="manual-end"><button id="resetBtn">重开本班作业</button><button id="resumeBtn">返回林场</button></div></dialog>
+<script type="module" src="./js/app.js"></script></body></html>
