@@ -1,0 +1,51 @@
+.job-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.job-launch .job-icon{width:17px;height:17px}
+.job-dialog,.job-hud{color:#f1f1e8}
+.job-dialog{padding:0;width:min(440px,calc(100vw - 28px));max-height:min(90dvh,650px);background:#20241e;border:1px solid #59614f;border-radius:12px;box-shadow:0 20px 64px #0007;overflow:auto;overscroll-behavior:contain}
+.job-dialog::backdrop{background:#10130f9c;backdrop-filter:blur(3px)}
+.job-dialog header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #484e41}
+.job-dialog h2,.job-dialog h3,.job-dialog p{margin:0}
+.job-dialog h2{font-size:21px;letter-spacing:.02em}
+.job-close{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;color:#dde1d4;background:#2c3129;border:1px solid #4f5748}
+.job-close:hover,.job-actions button:hover{filter:brightness(1.15)}
+.job-sheet{padding:5px 17px 8px}
+.job-list{display:flex;flex-direction:column}
+.job-row{display:grid;width:100%;grid-template-columns:35px minmax(0,1fr) 18px;align-items:center;gap:12px;text-align:left;color:#ebeee2;padding:14px 3px;background:transparent;border-bottom:1px solid #3d4337}
+.job-row:last-child{border-bottom:0}
+.job-row:hover,.job-row:focus-visible{background:#30362a}
+.job-symbol{display:grid;place-items:center;width:35px;height:35px;border-radius:7px;background:#393a2b;color:#eec673}
+.job-row-copy{display:grid;gap:4px}
+.job-row-copy strong{font-size:14px;font-weight:680}
+.job-row-copy small,.job-current p{font-size:12px;line-height:1.6;color:#bfc7b5}
+.job-row-end{color:#9aa38f}
+.job-row-end[data-done="true"]{color:#a8d9a7}
+.job-row-end .job-icon{width:16px;height:16px}
+.job-current{margin:10px 0 3px;padding:13px 14px;background:#303629;border:1px solid #4f5946;border-radius:7px}
+.job-current h3{font-size:15px;margin-bottom:5px;color:#f5d48b}
+.job-current .job-score{margin-top:4px;color:#e2e7d5;font-variant-numeric:tabular-nums}
+.job-actions{display:flex;gap:8px;margin-top:10px}
+.job-actions button{padding:6px 11px;color:#e2e7d5;border-radius:5px;background:#393f32;border:1px solid #606956;font-size:12px;font-weight:620}
+.job-actions button:first-child{background:#e9bd66;border-color:#e9bd66;color:#292b1d}
+.job-running .site-plate{visibility:hidden}
+.job-hud{position:absolute;z-index:3;top:clamp(19px,3.8vh,40px);left:clamp(20px,3vw,48px);width:min(238px,calc(100% - 138px));min-width:160px;display:grid;gap:5px;padding:10px 13px;text-align:left;background:#1d231df0;border:1px solid #81866b80;border-radius:8px;box-shadow:0 3px 14px #13171335;backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.job-hud[hidden],.job-current[hidden]{display:none}
+.job-hud-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.job-hud-name{font-size:15px;font-weight:710}
+.job-state{white-space:nowrap;color:#f3c36e;font-size:10px}
+.job-hud-metric{font-size:13px;color:#f3f4e8;font-weight:620}
+.job-hud progress{display:block;appearance:none;width:100%;border:none;border-radius:2px;height:3px;background:#535949;overflow:hidden;color:#e9bc62}
+.job-hud progress::-webkit-progress-bar{background:#535949}
+.job-hud progress::-webkit-progress-value{background:#e9bc62}
+.job-hud progress::-moz-progress-bar{background:#e9bc62}
+.job-hud-hint{font-size:11px;color:#c5cfbb;line-height:1.25}
+.job-hud.is-complete .job-state{color:#acdbac}
+.job-hud.is-complete progress::-webkit-progress-value{background:#a6d6a5}
+.job-hud.is-complete progress::-moz-progress-bar{background:#a6d6a5}
+@media(max-width:650px),(max-height:540px){
+  .job-hud{top:12px;left:12px;padding:7px 9px;width:min(196px,calc(100% - 108px));min-width:0;gap:3px;border-radius:6px}
+  .job-hud-name{font-size:13px}.job-hud-metric{font-size:11px}.job-hud-hint,.job-state{font-size:10px}
+  .job-launch .job-icon{width:16px;height:16px}
+  .job-dialog header{padding:11px 14px}.job-row{gap:9px;padding:11px 2px}.job-sheet{padding:5px 11px 7px}
+}
+@media(max-height:420px){.job-hud{top:8px}.job-hud progress{height:2px}.job-sheet{padding-bottom:4px}}
+@media(max-width:620px) and (min-height:541px){.scene-button.job-launch span{display:inline}}
